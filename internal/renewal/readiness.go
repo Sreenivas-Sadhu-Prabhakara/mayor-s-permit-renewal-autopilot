@@ -115,6 +115,26 @@ func (r *Register) AssessReadiness(asOf Date) Readiness {
 		}
 	}
 
+	// A shipped gate document the owner has not recorded at all still stands in
+	// the way: an incomplete register (some documents added, a gate missing)
+	// must not read as "every gate in hand" — the false all-clear this catalog
+	// fears most. Only the gates a named law makes universal for every business
+	// permit (barangay clearance, FSIC) are forced here; a convention gate (the
+	// sanitary permit) may genuinely not apply to a given establishment, so it
+	// stays a prompt in Gaps rather than a blocker.
+	for _, spec := range tourismSet() {
+		if !spec.Blocks || spec.BlockBasis != FromStatute {
+			continue
+		}
+		if _, exists := r.Find(spec.Kind); exists {
+			continue
+		}
+		out.Blocking = append(out.Blocking, BlockingItem{
+			Kind: spec.Kind, Title: spec.Title, Office: spec.Office, Basis: string(spec.BlockBasis),
+			Reason: "not yet recorded on this register",
+		})
+	}
+
 	out.AllGatesInHand = len(out.Blocking) == 0
 	switch {
 	case !out.AllGatesInHand:

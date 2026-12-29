@@ -77,6 +77,40 @@ func TestObtainedBlockingDocWithNoDateCannotBeCalledCurrent(t *testing.T) {
 	}
 }
 
+func TestUnrecordedStatutoryGateNeverReadsAsAllInHand(t *testing.T) {
+	// The owner records only the barangay clearance, obtained and current, and
+	// has not added the FSIC at all. An incomplete register must not report
+	// "every gate in hand": the FSIC gates every business permit by named law.
+	r := New()
+	_, _ = r.Put(Document{
+		Kind: KindBarangayClearance, Blocks: true, BlockBasis: FromStatute,
+		Status: StatusObtained, ExpiresOn: MustParseDate("2027-12-31"),
+	})
+	rd := r.AssessReadiness(MustParseDate("2027-01-10"))
+	if rd.AllGatesInHand {
+		t.Fatal("an unrecorded statutory gate (FSIC) must not read as every gate in hand")
+	}
+	found := false
+	for _, b := range rd.Blocking {
+		if b.Kind == KindFireCertificate {
+			found = true
+			if !strings.Contains(strings.ToLower(b.Reason), "not yet recorded") {
+				t.Fatalf("the missing FSIC should say it is not yet recorded, got %q", b.Reason)
+			}
+		}
+	}
+	if !found {
+		t.Fatalf("the unrecorded FSIC must be named as a blocker: %+v", rd.Blocking)
+	}
+	// A convention gate the owner has not added (sanitary permit) is a prompt,
+	// not a forced blocker — it may not apply to every establishment.
+	for _, b := range rd.Blocking {
+		if b.Kind == KindSanitaryPermit {
+			t.Fatalf("the unrecorded sanitary permit (convention) must not be forced as a blocker: %+v", rd.Blocking)
+		}
+	}
+}
+
 func TestReadySummaryNeverClaimsCompliance(t *testing.T) {
 	r := New()
 	r.AddAllPresets()
