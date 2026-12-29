@@ -1,0 +1,4 @@
+.tmp/
+# built binary (name matches `go build -o <slug>`) and local data files
+/mayor-s-permit-renewal-autopilot
+*-data.json

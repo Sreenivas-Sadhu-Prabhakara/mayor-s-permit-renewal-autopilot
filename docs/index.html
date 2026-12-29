@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Mayor's-Permit Renewal Autopilot · Open MSME</title>
+<meta name="description" content="A free, offline single-binary tool that helps a Philippine tourism establishment through the January business-permit renewal: the per-LGU document set, an estimate of the local business tax and fees from last year's gross, a deadline countdown, and a reference to where each document is kept.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Mayor's-Permit Renewal <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Philippine tourism establishments · business-permit renewal</p>
+    <h1>Mayor's-Permit Renewal Autopilot</h1>
+    <p class="lede">The annual January business-permit renewal, handled in one place: the per-LGU document set, an estimate of the local business tax and fees from last year's gross, a countdown to your LGU's deadline, and a note of where each paper is kept. One binary, runs on your own machine, sends nothing anywhere.</p>
+    <div class="who">
+      <span class="pill">Homestays · small hotels · caterers · tour operators</span>
+      <span class="pill reg">RA 7160 ss.143, 152, 167, 168 · RA 11032 · RA 9514 · RA 11976</span>
+      <span class="pill">Offline · no uploads</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>Every January a Philippine business permit falls due for renewal, and with it a short stack of other documents that have to be in hand first — a barangay clearance, a fire safety inspection certificate, a sanitary permit — before the city or municipal hall will release the permit. This tool does four things with that.</p>
+
+    <p><strong>It keeps the document set.</strong> A starting list for a tourism establishment — barangay clearance, mayor's/business permit, BIR certificate of registration, fire safety inspection certificate, sanitary permit — each with the office that issues it, whether it gates the business permit, and a checklist of what to gather. You edit it to match your own LGU, because the exact requirements are the city's or municipality's own.</p>
+
+    <p><strong>It estimates the fees.</strong> The headline cost of a renewal is the local business tax, which your LGU assesses on your <em>previous</em> calendar year's gross sales or receipts. You enter last year's gross and, where you know it, your own ordinance's rate; the tool works out the tax and adds the flat regulatory fees you were assessed. Where you do not know the rate, it falls back to the Local Government Code ceiling — clearly labelled a maximum, not your rate — and stamps the whole estimate <strong>DRAFT</strong> until you confirm the figures came from your own ordinance.</p>
+
+    <p><strong>It counts down to the deadline.</strong> The default is 20 January (RA 7160 s.167), editable because a sanggunian may extend it and some cities renew on the permit's anniversary. The tool shows days to go and, per document, escalating reminders before each one's own expiry.</p>
+
+    <p><strong>It notes where each paper is.</strong> The "vault" is a reference in your own words — a drawer, a folder, a link — to where the document is kept. The tool never reads, copies, uploads or stores the document itself; there is nothing here to leak or lose.</p>
+
+    <h2>Who it's for</h2>
+    <p>Small Philippine tourism establishments: homestays and guest houses, small hotels, inns and pensions, caterers and restaurants, tour and travel operators — the operators without a compliance officer, where the person who renews the permits is also the person who runs the place.</p>
+
+    <h2>A worked example</h2>
+    <div class="note">
+      <p><strong>These numbers are made up, to show the shape of the calculation. Do not copy them.</strong> Your gross, your rate and your fees are your own, and the tool starts empty for exactly that reason.</p>
+    </div>
+    <p>Suppose "Sunrise Homestay" in a city had gross receipts of <strong>₱1,500,000</strong> last year, and does not yet know its own ordinance rate, so it uses the Code ceiling for a contractor (a homestay is a contractor under s.143(e)):</p>
+    <ul>
+      <li>Local business tax: 0.5% of ₱1,500,000 = <strong>₱7,500.00</strong>. <em>(At ₱1.5M, below the ₱2M top bracket, the Code actually uses a graduated fixed-peso schedule the tool does not reproduce, so 0.5% is an over-estimate here — enter your assessed figure to replace it.)</em></li>
+      <li>City adjustment, up to +50% (s.144/s.151), if the ordinance uses it: +₱3,750.00 → <strong>₱11,250.00</strong>.</li>
+      <li>Regulatory fees the LGU assessed (illustrative): barangay clearance ₱500 + fire inspection ₱1,200 + sanitary permit ₱800 = <strong>₱2,500.00</strong>.</li>
+      <li>Subtotal, paid on time: <strong>₱13,750.00</strong>.</li>
+      <li>Paid instead on 15 February, past a 20 January deadline — one month late (a part month counts whole, s.168): surcharge 25% = ₱3,437.50; interest 2% of (₱13,750.00 + ₱3,437.50) = ₱343.75. Late total ₱3,781.25, grand total <strong>₱17,531.25</strong>.</li>
+    </ul>
+    <p>The point of the late line is the one most owners miss: the surcharge is a quarter of the whole bill the moment you are a day late, so the first day late is by far the most expensive.</p>
+
+    <h2>The rules it implements</h2>
+    <p>Every figure is a labelled constant in one file — <code>internal/renewal/params.go</code> — and every rate is editable in the tool, because a local business tax rate, a fee and a deadline are set by your own LGU and change. The Local Government Code gives only the ceilings.</p>
+    <ul>
+      <li><strong>Local business tax on last year's gross — RA 7160 s.143.</strong> Retailers (s.143(d)): 2% on gross up to ₱400,000, 1% above. Contractors including tourism establishments (s.143(e)) and wholesalers (s.143(b)): up to 0.5% at the top bracket. Manufacturers (s.143(a)): up to 0.375%. Businesses not otherwise taxed (s.143(h)): up to 2%. Exporters and dealers in essential goods (s.143(c)): half the rate. These are ceilings; s.191 lets a sanggunian raise them by up to 10% every five years.</li>
+      <li><strong>City / Metro-Manila adjustment — RA 7160 s.144, s.151.</strong> A city or a Metro Manila municipality may levy the tax up to 50% above the ceilings.</li>
+      <li><strong>Barangay-only small retailer — RA 7160 s.152.</strong> A retailer with gross of ₱50,000 or less (city) / ₱30,000 or less (municipality) is taxed on that gross by the barangay only, at up to 1%.</li>
+      <li><strong>Payment window and late charge — RA 7160 s.167, s.168.</strong> Payable within the first 20 days of January, or of each quarter. Late: surcharge up to 25%, interest up to 2% a month on the amount including the surcharge, interest capped at 36 months.</li>
+      <li><strong>Barangay clearance before the business permit — RA 7160 s.152.</strong> No city or municipality issues a business permit until a barangay clearance is obtained.</li>
+      <li><strong>Fire safety inspection certificate before the business permit — RA 9514; RA 11032.</strong> A business permit cannot be issued or renewed without an FSIC; on a renewal, if the fire bureau does not act within three working days the application carries a provisional certificate.</li>
+      <li><strong>No annual BIR fee any more — RA 11976 (Ease of Paying Taxes Act).</strong> The ₱500 annual registration fee and the January BIR Form 0605 were abolished; there is no yearly BIR renewal or fee. The certificate of registration does not expire. An invoice — not an official receipt — is now the sales document for tax. Books and records are kept five years.</li>
+    </ul>
+    <p>The full rules table, with source links and the dates they were verified, is in the README.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre tabindex="0"># build it once, then run the binary anywhere
+go build -o mayor-s-permit-renewal-autopilot .
+./mayor-s-permit-renewal-autopilot
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./mayor-s-permit-renewal-autopilot -addr 127.0.0.1:8137 -data ~/renewal.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown under Settings. It holds your establishment details, your documents and dates, your checklist ticks, your fee-estimate entries and your settings. It is written owner-readable only (file mode <code>0600</code>), and written atomically — to a temporary file, then renamed into place — so an interrupted write cannot corrupt what you had. Back it up by copying that one file. An empty or truncated file is refused on start-up rather than opened as a blank register, so a damaged file cannot silently wipe your data.</p>
+    <p><strong>No document is ever uploaded or stored</strong> — only a reference to where you keep it. Nothing leaves your machine: the interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no update check, no third-party script or font, no connection to any government portal.</p>
+
+    <h2>Scope &amp; accuracy — what it does NOT do</h2>
+    <div class="note">
+      <p><strong>This is a planning aid, not legal or tax advice, not a filing service, and connected to no government system.</strong> It does not submit anything, make you compliant, or guarantee a figure. It knows only what you type in: a document you did not add cannot appear, and a date typed wrongly stays wrong.</p>
+      <p>The fee figures are an <strong>estimate</strong>. The Code rates it falls back on are ceilings, not your rate; your LGU's own assessment is the figure you pay. The tool stamps an estimate DRAFT until you confirm the rates came from your own ordinance, and even then calls it an estimate.</p>
+      <p>It does not compute the graduated fixed-peso business-tax schedules the Code sets for brackets below the top one — for those, enter your assessed rate or amount. It does not know your LGU's actual fees, deadlines or extra requirements. Confirm every date, rate, fee and requirement with the office named against the document — your barangay hall, city or municipal hall, BPLO, health office, fire station or RDO — before you act on anything here.</p>
+    </div>
+    <p>It is part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a>, a set of free, offline tools for small businesses in India and the Philippines.</p>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

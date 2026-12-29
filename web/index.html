@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Mayor's-Permit Renewal Autopilot · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Mayor's-Permit Renewal <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Philippine tourism establishments · business-permit renewal</p>
+    <h1>Mayor's-Permit Renewal Autopilot</h1>
+    <p class="lede">The January business-permit scramble, in one place: the per-LGU document set, an estimate of the local business tax and fees from last year's gross, a countdown to your LGU's deadline, and a note of where each paper is kept. Runs on your own machine; nothing is sent anywhere.</p>
+    <div class="who">
+      <span class="pill">Homestays · small hotels · caterers · tour operators</span>
+      <span class="pill reg">RA 7160 ss.143,152,167,168 · RA 11032 · RA 9514 · RA 11976</span>
+      <span class="pill">Offline · no uploads</span>
+    </div>
+  </section>
+
+  <div class="siteline">
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today, or look ahead to a date</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="ready" aria-pressed="true">Renewal readiness</button>
+    <button type="button" data-tab="docs" aria-pressed="false">Documents &amp; vault</button>
+    <button type="button" data-tab="fees" aria-pressed="false">Fee estimate</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings &amp; profile</button>
+    <button type="button" data-tab="about" aria-pressed="false">About</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ===== Readiness ===== -->
+  <section class="panel" data-panel="ready">
+    <div class="countdown">
+      <span class="num" id="rd-days">—</span>
+      <span class="lab" id="rd-deadline"></span>
+    </div>
+    <p class="hint" id="rd-deadline-note"></p>
+
+    <div class="counts" id="rd-counts"></div>
+
+    <div class="ready" id="rd-panel">
+      <p class="big" id="rd-title">Loading…</p>
+      <p class="msg" id="rd-msg"></p>
+      <p class="count" id="rd-progress"></p>
+      <ul class="blockers" id="rd-blockers"></ul>
+    </div>
+
+    <h3 class="sub">Documents</h3>
+    <p class="hint">Every document you have recorded, worst status first. A document is valid through the whole of its expiry date; it reads expired the day after.</p>
+    <div class="cards" id="rd-board"></div>
+    <div id="rd-empty" class="empty" hidden>Nothing recorded yet. Go to <strong>Documents &amp; vault</strong> and add your renewal set — or add the whole starting set at once.</div>
+
+    <div class="gaps" id="rd-gaps"></div>
+    <div class="btnrow">
+      <a class="btn ghost" id="rd-export" href="/api/documents.csv">Download the register (CSV)</a>
+    </div>
+  </section>
+
+  <!-- ===== Documents ===== -->
+  <section class="panel" data-panel="docs" hidden>
+    <p class="hint">Add the starting tourism set, then edit each with your own reference number, dates and where the paper is kept. The <strong>vault</strong> field holds only a note of <em>where</em> the document is — a drawer, a folder, a link. The tool never stores the document itself.</p>
+    <div class="btnrow">
+      <button class="btn primary" id="doc-add-all" type="button">Add the whole starting set</button>
+    </div>
+
+    <h3 class="sub">Add or edit a document</h3>
+    <form id="doc-form" class="line-editor" autocomplete="off">
+      <div class="field">
+        <label for="doc-kind">Document</label>
+        <select id="doc-kind"></select>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="doc-number">Reference / permit number</label>
+          <div class="inp"><input type="text" id="doc-number" maxlength="120" placeholder="e.g. BP-2027-0123"></div>
+        </div>
+        <div class="field">
+          <label for="doc-status">Status</label>
+          <select id="doc-status">
+            <option value="not-started">Not started</option>
+            <option value="in-progress">In progress</option>
+            <option value="obtained">Obtained</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="doc-issued">Issued on <span class="hint">leave blank if not yet issued</span></label>
+          <div class="inp"><input type="date" id="doc-issued"></div>
+        </div>
+        <div class="field">
+          <label for="doc-expires">Expires on <span class="hint">the date printed on the paper</span></label>
+          <div class="inp"><input type="date" id="doc-expires"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="doc-vault">Kept where (vault reference) <span class="hint">a note, never the file</span></label>
+        <div class="inp"><input type="text" id="doc-vault" maxlength="200" placeholder="e.g. Office drawer 2 / Permits 2027 folder"></div>
+      </div>
+      <div class="field">
+        <label for="doc-notes">Notes</label>
+        <div class="inp"><input type="text" id="doc-notes" maxlength="200" placeholder="anything you need to remember"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save document</button>
+      </div>
+    </form>
+
+    <h3 class="sub">Your documents</h3>
+    <div class="cards" id="doc-board"></div>
+    <div id="doc-empty" class="empty" hidden>No documents yet.</div>
+  </section>
+
+  <!-- ===== Fee estimate ===== -->
+  <section class="panel" data-panel="fees" hidden>
+    <div class="draft-banner" id="fee-draft"></div>
+    <p class="hint">The local business tax is assessed by your LGU on <strong>last year's gross sales or receipts</strong>, under its own ordinance. This estimates it. Enter your own ordinance rate where you know it; where you leave the rate blank the tool falls back to the Local Government Code <em>ceiling</em>, which is a maximum, not your rate. Nothing here is your bill.</p>
+
+    <h3 class="sub">Revenue lines</h3>
+    <div id="fee-revenue"></div>
+    <div class="btnrow"><button class="btn ghost tiny" id="fee-add-rev" type="button">+ Add a revenue line</button></div>
+
+    <h3 class="sub">Regulatory fees <span class="hint">barangay clearance, fire, sanitary, garbage — amounts your LGU set</span></h3>
+    <div id="fee-fees"></div>
+    <div class="btnrow"><button class="btn ghost tiny" id="fee-add-fee" type="button">+ Add a fee</button></div>
+
+    <h3 class="sub">Options</h3>
+    <div class="line-editor">
+      <label class="chkrow"><input type="checkbox" id="fee-city"> Apply the up-to-50% city / Metro-Manila adjustment (s.144, s.151)</label>
+      <label class="chkrow"><input type="checkbox" id="fee-barangay"> Very small retailer — taxed by the barangay only (s.152)</label>
+    </div>
+
+    <h3 class="sub">If paying late</h3>
+    <div class="row2">
+      <div class="field">
+        <label for="fee-due">Deadline (due on)</label>
+        <div class="inp"><input type="date" id="fee-due"></div>
+      </div>
+      <div class="field">
+        <label for="fee-paid">Paid / will pay on</label>
+        <div class="inp"><input type="date" id="fee-paid"></div>
+      </div>
+    </div>
+
+    <div class="btnrow">
+      <button class="btn primary" id="fee-compute" type="button">Work out the estimate</button>
+    </div>
+
+    <h3 class="sub">Estimate</h3>
+    <div class="breakdown-wrap" tabindex="0" aria-label="Fee estimate breakdown">
+      <table class="est" id="fee-table"><tbody></tbody></table>
+    </div>
+    <ul class="warns" id="fee-warns"></ul>
+    <ul class="notes-list" id="fee-notes"></ul>
+
+    <label class="chkrow confirm"><input type="checkbox" id="fee-confirm"> I entered the rates from my own LGU ordinance or last assessment (clears the DRAFT stamp)</label>
+    <div class="btnrow">
+      <a class="btn ghost" id="fee-export" href="/api/estimate.csv">Download the estimate (CSV)</a>
+    </div>
+  </section>
+
+  <!-- ===== Settings ===== -->
+  <section class="panel" data-panel="settings" hidden>
+    <h3 class="sub">Establishment</h3>
+    <form id="profile-form" class="line-editor" autocomplete="off">
+      <div class="field">
+        <label for="pf-business">Business name</label>
+        <div class="inp"><input type="text" id="pf-business" maxlength="200"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="pf-lgu">City / municipality (LGU)</label>
+          <div class="inp"><input type="text" id="pf-lgu" maxlength="120" placeholder="e.g. Puerto Princesa City"></div>
+        </div>
+        <div class="field">
+          <label for="pf-lgutype">LGU type</label>
+          <select id="pf-lgutype">
+            <option value="city">City or Metro-Manila municipality</option>
+            <option value="muni">Ordinary municipality</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="pf-type">Establishment type</label>
+          <select id="pf-type"></select>
+        </div>
+        <div class="field">
+          <label for="pf-year">Prior-year the gross is for</label>
+          <div class="inp"><input type="number" id="pf-year" min="2000" max="2100" step="1" placeholder="2026"></div>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save establishment</button></div>
+    </form>
+
+    <h3 class="sub">Deadline, reminders &amp; late-payment rates</h3>
+    <form id="settings-form" class="line-editor" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="st-month">Deadline month</label>
+          <select id="st-month"></select>
+        </div>
+        <div class="field">
+          <label for="st-day">Deadline day</label>
+          <div class="inp"><input type="number" id="st-day" min="1" max="31" step="1"></div>
+        </div>
+      </div>
+      <p class="hint">Default 20 January (RA 7160 s.167). A sanggunian may extend it and some cities use the permit's anniversary — set your own LGU's date.</p>
+      <div class="row3">
+        <div class="field"><label for="st-notice">First reminder (days)</label><div class="inp"><input type="number" id="st-notice" min="0" max="3650" step="1"></div></div>
+        <div class="field"><label for="st-warn">Second (days)</label><div class="inp"><input type="number" id="st-warn" min="0" max="3650" step="1"></div></div>
+        <div class="field"><label for="st-urgent">Final (days)</label><div class="inp"><input type="number" id="st-urgent" min="0" max="3650" step="1"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="st-surcharge">Surcharge %</label><div class="inp has-suf"><input type="number" id="st-surcharge" min="0" max="100" step="0.01"><span class="suf">%</span></div></div>
+        <div class="field"><label for="st-interest">Interest %/month</label><div class="inp has-suf"><input type="number" id="st-interest" min="0" max="100" step="0.01"><span class="suf">%</span></div></div>
+        <div class="field"><label for="st-cap">Interest cap (months)</label><div class="inp"><input type="number" id="st-cap" min="1" max="1200" step="1"></div></div>
+      </div>
+      <p class="hint">The surcharge and monthly interest default to the RA 7160 s.168 ceilings (25% and 2%, capped at 36 months). Your ordinance's rate may be lower — enter it.</p>
+      <div class="btnrow"><button class="btn primary" type="submit">Save settings</button></div>
+    </form>
+    <p class="hint" id="st-datafile"></p>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section class="panel" data-panel="about" hidden>
+    <div class="prose">
+      <h2>What this is</h2>
+      <p>A planning aid for the annual Philippine business-permit renewal, built for small tourism establishments. It keeps the document set, estimates the fees, and counts down to your LGU's deadline. It is part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a>, a set of free, offline tools for small businesses.</p>
+      <div class="note">
+        <p><strong>It is not legal or tax advice, not a filing service, and connected to no government system.</strong> It knows only what you type in. Every rate, deadline and requirement is set by your own city, municipality or barangay and changes — confirm each with the office named against the document, and with your own ordinance or assessment, before you act on anything here.</p>
+        <p>The fee figures are an <strong>estimate</strong>. The Local Government Code rates the tool falls back on are <em>ceilings</em> (RA 7160 s.143), which a sanggunian may raise by up to 10% every five years (s.191); the real rate is your LGU's. The surcharge and interest for a late payment (s.168) are ceilings too. The tool stamps an estimate <strong>DRAFT</strong> until you confirm the rates came from your own ordinance.</p>
+        <p><strong>No document is uploaded or stored.</strong> Each one holds only a reference, in your words, to where the paper or file is kept. The data file (named below) stays on this machine, readable only by you; it holds your permit numbers, so keep it where you keep other business records.</p>
+      </div>
+      <p>There is a fuller explainer, with a worked example, on the <a href="https://sreenivas-sadhu-prabhakara.github.io/mayor-s-permit-renewal-autopilot/">project page</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
