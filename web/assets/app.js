@@ -260,10 +260,10 @@
     wrap.className = "line-editor rev";
     wrap.innerHTML =
       '<div class="grid">' +
-      '<div class="field"><label>Label</label><div class="inp"><input type="text" class="r-label" maxlength="120" placeholder="e.g. Room receipts"></div></div>' +
-      '<div class="field"><label>Class</label><select class="r-class">' + classOptions(r.class || "contractor") + '</select></div>' +
-      '<div class="field"><label>Last year gross (₱)</label><div class="inp"><input type="text" class="r-gross" inputmode="decimal" placeholder="e.g. 1,500,000"></div></div>' +
-      '<div class="field"><label>Your rate % <span class="hint">blank = ceiling</span></label><div class="inp has-suf"><input type="number" class="r-rate" min="0" max="100" step="0.001"><span class="suf">%</span></div></div>' +
+      '<div class="field"><label>Label</label><div class="inp"><input type="text" class="r-label" aria-label="Revenue line label" maxlength="120" placeholder="e.g. Room receipts"></div></div>' +
+      '<div class="field"><label>Class</label><select class="r-class" aria-label="Revenue line tax class">' + classOptions(r.class || "contractor") + '</select></div>' +
+      '<div class="field"><label>Last year gross (₱)</label><div class="inp"><input type="text" class="r-gross" aria-label="Last year gross in pesos" inputmode="decimal" placeholder="e.g. 1,500,000"></div></div>' +
+      '<div class="field"><label>Your rate % <span class="hint">blank = ceiling</span></label><div class="inp has-suf"><input type="number" class="r-rate" aria-label="Your rate percent (blank uses the Code ceiling)" min="0" max="100" step="0.001"><span class="suf">%</span></div></div>' +
       '</div>' +
       '<div class="chkrow"><label><input type="checkbox" class="r-halved"> Exporter / essential goods (half rate, s.143(c))</label>' +
       '<button type="button" class="btn ghost tiny r-del">Remove line</button></div>';
@@ -280,8 +280,8 @@
     wrap.className = "line-editor fee";
     wrap.innerHTML =
       '<div class="grid">' +
-      '<div class="field"><label>Fee</label><div class="inp"><input type="text" class="f-label" maxlength="120" placeholder="e.g. Fire inspection fee"></div></div>' +
-      '<div class="field"><label>Amount (₱)</label><div class="inp"><input type="text" class="f-amount" inputmode="decimal" placeholder="e.g. 1,200.00"></div></div>' +
+      '<div class="field"><label>Fee</label><div class="inp"><input type="text" class="f-label" aria-label="Fee name" maxlength="120" placeholder="e.g. Fire inspection fee"></div></div>' +
+      '<div class="field"><label>Amount (₱)</label><div class="inp"><input type="text" class="f-amount" aria-label="Fee amount in pesos" inputmode="decimal" placeholder="e.g. 1,200.00"></div></div>' +
       '<div class="field"><button type="button" class="btn ghost tiny f-del">Remove</button></div>' +
       '</div>';
     $("fee-fees").appendChild(wrap);

@@ -1,1 +1,6 @@
 :root{--tool:#0e7490}
+
+/* The product name in the topbar is long; on a narrow phone the full-weight
+   brand pushed the Theme button a few px past the viewport edge (a sideways
+   scroll). Shrink the brand there so the topbar fits 390px. */
+@media (max-width: 480px){ .topbar .brand{ font-size:.85rem; } }
